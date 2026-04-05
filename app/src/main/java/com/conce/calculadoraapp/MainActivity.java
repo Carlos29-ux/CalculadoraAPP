@@ -66,7 +66,7 @@ public class MainActivity extends AppCompatActivity {
                 }
                 MaterialButton btn = (MaterialButton) v;
                 operator = btn.getText().toString();
-                tvInput.setText(decimalFormat.format(firstValue) + " " + operator);
+                tvInput.setText(String.format("%s %s", decimalFormat.format(firstValue), operator));
                 currentInput = "";
             }
         };
@@ -98,7 +98,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         findViewById(R.id.btnDelete).setOnClickListener(v -> {
-            if (currentInput.length() > 0) {
+            if (!currentInput.isEmpty()) {
                 currentInput = currentInput.substring(0, currentInput.length() - 1);
                 tvResult.setText(currentInput.isEmpty() ? "0" : currentInput);
             }
